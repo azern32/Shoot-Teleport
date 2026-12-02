@@ -5,10 +5,15 @@ public class PlayerMovement : MonoBehaviour
 {
 
     public Rigidbody2D rb;
-    public int maxJumps = 1;
-    public float jumpForce = 5f;
+
+    [Header("Moving")]
     public float moveSpeed = 5f;
     float horizontalMove;
+
+
+    [Header("Jumping")]
+    public int maxJumps = 1;
+    public float jumpForce = 5f;
     int jumpsRemaining;
 
     void Awake()
