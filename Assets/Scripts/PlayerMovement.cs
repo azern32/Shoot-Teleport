@@ -24,7 +24,7 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.linearVelocityX = horizontalMove * moveSpeed;        
+        rb.linearVelocityX = horizontalMove * moveSpeed;
     }
 
     public void Jump(InputAction.CallbackContext ct)
@@ -33,6 +33,10 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.linearVelocityY = jumpForce;
             jumpsRemaining--;
+        }
+        else if (ct.canceled)
+        {
+            rb.linearVelocityY = rb.linearVelocityY * 0.5f;
         }
     }
     public void Move(InputAction.CallbackContext ct)

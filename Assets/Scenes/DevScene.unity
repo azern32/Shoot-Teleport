@@ -1645,9 +1645,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rb: {fileID: 2062646816}
+  moveSpeed: 5
   maxJumps: 1
   jumpForce: 10
-  moveSpeed: 5
 --- !u!61 &2062646818
 BoxCollider2D:
   m_ObjectHideFlags: 0
