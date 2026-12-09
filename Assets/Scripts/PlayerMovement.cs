@@ -6,37 +6,72 @@ public class PlayerMovement : MonoBehaviour
 
     public Rigidbody2D rb;
 
+    [Header("GravityShits")]
+    public float baseGravity = 2f;
+    public float maxFallSpeed = 20f;
+    public float fallSpeedMultiplier = 2f;
+
+
     [Header("Moving")]
     public float moveSpeed = 5f;
     float horizontalMove;
 
 
     [Header("Jumping")]
-    public int maxJumps = 1;
     public float jumpForce = 5f;
+    public int maxJumps = 1;
     int jumpsRemaining;
 
-    void Awake()
-    {
-        jumpsRemaining = Mathf.Max(0, maxJumps);
-    }
+    [Header("GroundCheck")]
+    public Transform groundCheckPos;
+    public Vector2 groundCheckSize = new Vector2(.5f, .05f);
+    public LayerMask groundLayer;
+
+
+    // void Awake()
+    // {
+    //     jumpsRemaining = Mathf.Max(0, maxJumps);
+    // }
 
     // Update is called once per frame
     void Update()
     {
         rb.linearVelocityX = horizontalMove * moveSpeed;
+        CheckingGround();
+        Gravity();
+    }
+
+    private void Gravity()
+    {
+        if (rb.linearVelocityY < 0)
+        {
+            rb.gravityScale = baseGravity * fallSpeedMultiplier;
+            rb.linearVelocityY = Mathf.Max(rb.linearVelocityY, -maxFallSpeed);
+        }
+        else
+        {
+            rb.gravityScale = baseGravity;
+        }
     }
 
     public void Jump(InputAction.CallbackContext ct)
     {
-        if (ct.performed && jumpsRemaining > 0)
+        if (jumpsRemaining > 0)
         {
-            rb.linearVelocityY = jumpForce;
-            jumpsRemaining--;
-        }
-        else if (ct.canceled)
-        {
-            rb.linearVelocityY = rb.linearVelocityY * 0.5f;
+            // Full jump, hold jump button
+            if (ct.performed)
+            {
+                rb.linearVelocityY = jumpForce;
+                jumpsRemaining--;
+            }
+
+            // Short jump, tap jump button
+            else if (ct.canceled)
+            {
+                rb.linearVelocityY *= 0.5f;
+                jumpsRemaining--;
+
+            }
         }
     }
     public void Move(InputAction.CallbackContext ct)
@@ -44,16 +79,29 @@ public class PlayerMovement : MonoBehaviour
         horizontalMove = ct.ReadValue<Vector2>().x;
     }
 
-
-    void OnCollisionEnter2D(Collision2D collision)
+    private void OnDrawGizmosSelected()
     {
-        for (int i = 0; i < collision.contactCount; i++)
+        Gizmos.color = Color.white;
+        Gizmos.DrawWireCube(groundCheckPos.position, groundCheckSize);
+    }
+
+    private void CheckingGround()
+    {
+        if (Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize, 0, groundLayer))
         {
-            if (collision.GetContact(i).normal.y > 0.5f)
-            {
-                jumpsRemaining = Mathf.Max(0, maxJumps);
-                return;
-            }
+            jumpsRemaining = maxJumps;
         }
     }
+
+    // void OnCollisionEnter2D(Collision2D collision)
+    // {
+    //     for (int i = 0; i < collision.contactCount; i++)
+    //     {
+    //         if (collision.GetContact(i).normal.y > 0.5f)
+    //         {
+    //             jumpsRemaining = Mathf.Max(0, maxJumps);
+    //             return;
+    //         }
+    //     }
+    // }
 }

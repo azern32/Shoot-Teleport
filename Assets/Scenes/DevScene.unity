@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 235470215}
   - component: {fileID: 235470214}
   - component: {fileID: 235470213}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -612,44 +612,82 @@ CompositeCollider2D:
   m_ColliderPaths:
   - m_Collider: {fileID: 235470215}
     m_ColliderPaths:
-    - - X: 60333332
-        Y: -15555556
-      - X: 67666672
-        Y: -14333333
-      - X: 70333336
-        Y: -13000000
-      - X: 70333336
-        Y: -9666666
-      - X: -50333332
-        Y: -9666666
-      - X: -50333332
-        Y: -14333333
-      - X: -44333332
-        Y: -15666667
-      - X: 60333332
-        Y: -15666667
-    - - X: 100333336
-        Y: -29666666
-      - X: -70333336
-        Y: -29666666
-      - X: -70333336
-        Y: -35666668
-      - X: 100333336
-        Y: -35666668
+    - - X: 59691500
+        Y: -15966666
+      - X: 60457596
+        Y: -15966666
+      - X: 60610819
+        Y: -15813446
+      - X: 67738112
+        Y: -14625565
+      - X: 67780768
+        Y: -14611692
+      - X: 70543720
+        Y: -13230215
+      - X: 70633336
+        Y: -13085225
+      - X: 70633336
+        Y: -9542403
+      - X: 70457600
+        Y: -9366667
+      - X: -50457596
+        Y: -9366667
+      - X: -50633336
+        Y: -9542403
+      - X: -50633336
+        Y: -14438791
+      - X: -50501356
+        Y: -14603313
+      - X: -44382388
+        Y: -15963084
+      - X: -44349752
+        Y: -15966666
+      - X: 59556679
+        Y: -15966666
+      - X: 59578844
+        Y: -15985442
+    - - X: 100633336
+        Y: -35790928
+      - X: 100633336
+        Y: -29542404
+      - X: 100457592
+        Y: -29366668
+      - X: -70457600
+        Y: -29366668
+      - X: -70633336
+        Y: -29542404
+      - X: -70633336
+        Y: -35790928
+      - X: -70457600
+        Y: -35966664
+      - X: 100457592
+        Y: -35966664
   m_CompositePaths:
     m_Paths:
-    - - {x: 6.033304, y: -1.5666667}
-      - {x: 6.0333567, y: -1.5555516}
-      - {x: 6.7666707, y: -1.4333316}
-      - {x: 7.033334, y: -1.2999834}
-      - {x: 7.033304, y: -0.96666664}
-      - {x: -5.0333333, y: -0.9666959}
-      - {x: -5.0333114, y: -1.4333382}
-      - {x: -4.4333305, y: -1.5666667}
-    - - {x: 10.033304, y: -3.5666668}
-      - {x: 10.033304, y: -2.9666667}
-      - {x: -7.033334, y: -2.966696}
-      - {x: -7.033304, y: -3.5666668}
+    - - {x: 5.9578753, y: -1.5985364}
+      - {x: 5.9691515, y: -1.5966666}
+      - {x: 6.0457673, y: -1.5966591}
+      - {x: 6.0610905, y: -1.5813432}
+      - {x: 6.773813, y: -1.462556}
+      - {x: 6.7780795, y: -1.4611683}
+      - {x: 7.054376, y: -1.3230155}
+      - {x: 7.0633335, y: -1.3085153}
+      - {x: 7.0633264, y: -0.9542327}
+      - {x: 7.0457487, y: -0.9366667}
+      - {x: -5.0457673, y: -0.9366743}
+      - {x: -5.0633335, y: -0.9542511}
+      - {x: -5.0633283, y: -1.443886}
+      - {x: -5.050127, y: -1.4603335}
+      - {x: -4.434973, y: -1.5966666}
+      - {x: 5.9556746, y: -1.5966727}
+    - - {x: 10.045749, y: -3.5966663}
+      - {x: 10.0633335, y: -3.579082}
+      - {x: 10.063327, y: -2.954233}
+      - {x: 10.045749, y: -2.9366667}
+      - {x: -7.0457683, y: -2.9366744}
+      - {x: -7.0633335, y: -2.9542513}
+      - {x: -7.0633264, y: -3.5791004}
+      - {x: -7.0457487, y: -3.5966663}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
@@ -717,7 +755,7 @@ TilemapCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_MaximumTileChangeCount: 1000
-  m_ExtrusionFactor: 0
+  m_ExtrusionFactor: 0.5
   m_UseDelaunayMesh: 0
 --- !u!1 &440560946
 GameObject:
@@ -733,7 +771,7 @@ GameObject:
   - component: {fileID: 440560950}
   - component: {fileID: 440560949}
   - component: {fileID: 440560948}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1294,6 +1332,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &811114967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 811114968}
+  m_Layer: 0
+  m_Name: GroundCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &811114968
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811114967}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.601, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2062646814}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1060278067
 GameObject:
   m_ObjectHideFlags: 0
@@ -1382,7 +1451,7 @@ Transform:
   m_GameObject: {fileID: 1060278067}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.214, y: 0.888, z: -10}
+  m_LocalPosition: {x: 1.352, y: 0.897, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1540,10 +1609,11 @@ Transform:
   m_GameObject: {fileID: 2062646813}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.214, y: 0.888, z: 0}
+  m_LocalPosition: {x: 1.352, y: 0.897, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 811114968}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2062646815
@@ -1620,8 +1690,8 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0
-  m_GravityScale: 2
-  m_Material: {fileID: 0}
+  m_GravityScale: 5
+  m_Material: {fileID: 6200000, guid: 577176fb172bb7a4595ca193009fb9c2, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1630,7 +1700,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!114 &2062646817
 MonoBehaviour:
@@ -1645,9 +1715,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rb: {fileID: 2062646816}
-  moveSpeed: 5
-  maxJumps: 1
-  jumpForce: 10
+  baseGravity: 3
+  maxFallSpeed: 20
+  fallSpeedMultiplier: 5
+  moveSpeed: 10
+  jumpForce: 15
+  maxJumps: 5
+  groundCheckPos: {fileID: 811114968}
+  groundCheckSize: {x: 0.54, y: 0.2}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!61 &2062646818
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1913,7 +1991,7 @@ Transform:
   m_GameObject: {fileID: 2130968522}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.214, y: 0.888, z: -10}
+  m_LocalPosition: {x: 1.352, y: 0.897, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
