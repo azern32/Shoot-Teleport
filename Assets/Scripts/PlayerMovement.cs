@@ -27,6 +27,11 @@ public class PlayerMovement : MonoBehaviour
     public Vector2 groundCheckSize = new Vector2(.5f, .05f);
     public LayerMask groundLayer;
 
+    [Header("WallCheck")]
+    public Transform wallCheckPos;
+    public Vector2 wallCheckSize = new Vector2(.5f, .05f);
+    public LayerMask wallLayer;
+
 
     // void Awake()
     // {
@@ -81,8 +86,14 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+        // Ground Check Gizmo
         Gizmos.color = Color.white;
         Gizmos.DrawWireCube(groundCheckPos.position, groundCheckSize);
+
+        // Wall Check Gizmo
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireCube(wallCheckPos.position, wallCheckSize);
+
     }
 
     private void CheckingGround()
